@@ -1,0 +1,906 @@
+{
+  "url": "https://landonorris.com/",
+  "title": "McLaren Formula 1 Driver — Lando Norris",
+  "viewport": [
+    1440,
+    900
+  ],
+  "scrollY": 0,
+  "devicePixelRatio": 1,
+  "libs": [
+    "three.js r174",
+    "webgl canvas",
+    "canvas 2d",
+    "3d assets (glb/gltf/hdr/ktx2…)",
+    "rive",
+    "lenis smooth-scroll",
+    "webflow"
+  ],
+  "fonts": [
+    "Brier 700 normal",
+    "Mona Sans Variable 200 900 normal"
+  ],
+  "canvases": [
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        60,
+        60
+      ],
+      "css": [
+        1363,
+        17,
+        60,
+        60
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        36,
+        36
+      ],
+      "css": [
+        702,
+        23,
+        37,
+        37
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        0,
+        0
+      ],
+      "css": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": null,
+      "size": [
+        300,
+        150
+      ],
+      "css": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        1440,
+        900
+      ],
+      "css": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        73,
+        62
+      ],
+      "css": [
+        30,
+        704,
+        73,
+        63
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        80,
+        42
+      ],
+      "css": [
+        26,
+        802,
+        81,
+        43
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        800,
+        571
+      ],
+      "css": [
+        320,
+        164,
+        800,
+        571
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        80,
+        42
+      ],
+      "css": [
+        680,
+        1880,
+        81,
+        43
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        212,
+        161
+      ],
+      "css": [
+        429,
+        6270,
+        213,
+        162
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        13,
+        13
+      ],
+      "css": [
+        597,
+        6539,
+        13,
+        13
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        13,
+        13
+      ],
+      "css": [
+        830,
+        6539,
+        13,
+        13
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        75,
+        37
+      ],
+      "css": [
+        682,
+        9627,
+        75,
+        37
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        10,
+        10
+      ],
+      "css": [
+        764,
+        9801,
+        10,
+        10
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        10,
+        10
+      ],
+      "css": [
+        264,
+        10582,
+        10,
+        10
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        0,
+        0
+      ],
+      "css": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        1061,
+        665
+      ],
+      "css": [
+        -120,
+        10903,
+        1062,
+        665
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        46,
+        46
+      ],
+      "css": [
+        697,
+        11752,
+        47,
+        47
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        174,
+        113
+      ],
+      "css": [
+        633,
+        12883,
+        174,
+        113
+      ]
+    },
+    {
+      "el": "canvas",
+      "context": "2d",
+      "size": [
+        10,
+        10
+      ],
+      "css": [
+        778,
+        13511,
+        10,
+        10
+      ]
+    },
+    {
+      "el": "canvas.gl",
+      "context": "webgl2",
+      "size": [
+        1440,
+        900
+      ],
+      "css": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    }
+  ],
+  "target": null,
+  "animations": [],
+  "keyframes": [
+    {
+      "name": "spin",
+      "css": "@keyframes spin { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(360deg); }\n}"
+    },
+    {
+      "name": "translateXLeft",
+      "css": "@keyframes translateXLeft { \n  100% { transform: translateX(-100%); }\n}"
+    },
+    {
+      "name": "translateXRight",
+      "css": "@keyframes translateXRight { \n  100% { transform: translateX(100%); }\n}"
+    }
+  ],
+  "nodes": [
+    {
+      "el": "body",
+      "rect": [
+        0,
+        0,
+        1440,
+        13577
+      ],
+      "style": {
+        "color": "rgb(244, 244, 237)",
+        "background-color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "display": "block"
+      }
+    },
+    {
+      "el": "div.nav",
+      "rect": [
+        0,
+        0,
+        1440,
+        83
+      ],
+      "style": {
+        "color": "rgb(244, 244, 237)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "position": "fixed",
+        "display": "flex"
+      }
+    },
+    {
+      "el": "div.nav-inner",
+      "rect": [
+        0,
+        0,
+        1440,
+        83
+      ],
+      "style": {
+        "color": "rgb(244, 244, 237)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "position": "relative",
+        "display": "flex",
+        "padding": "16.6667px"
+      }
+    },
+    {
+      "el": "a.nav-brand-link.w-inline-block.w--current",
+      "rect": [
+        17,
+        17,
+        131,
+        60
+      ],
+      "style": {
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)",
+        "color": "rgb(244, 244, 237)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "display": "block"
+      }
+    },
+    {
+      "el": "div.nav-brand.w-embed",
+      "rect": [
+        17,
+        17,
+        131,
+        60
+      ],
+      "style": {
+        "color": "rgb(244, 244, 237)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "display": "block"
+      }
+    },
+    {
+      "el": "svg",
+      "rect": [
+        17,
+        17,
+        131,
+        60
+      ],
+      "style": {
+        "color": "rgb(244, 244, 237)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "overflow": "hidden",
+        "display": "inline"
+      }
+    },
+    {
+      "el": "path",
+      "rect": [
+        17,
+        17,
+        131,
+        30
+      ],
+      "text": "",
+      "style": {
+        "transition": "fill 0.75s cubic-bezier(0.65, 0.05, 0, 1)",
+        "color": "rgb(244, 244, 237)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "display": "inline"
+      }
+    },
+    {
+      "el": "path",
+      "rect": [
+        18,
+        50,
+        129,
+        25
+      ],
+      "text": "",
+      "style": {
+        "transition": "fill 0.75s cubic-bezier(0.65, 0.05, 0, 1)",
+        "color": "rgb(244, 244, 237)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "display": "inline"
+      }
+    },
+    {
+      "el": "div.btn-layout.is-nav",
+      "rect": [
+        1235,
+        17,
+        188,
+        60
+      ],
+      "style": {
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)",
+        "color": "rgb(244, 244, 237)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "display": "flex",
+        "gap": "8.33333px"
+      }
+    },
+    {
+      "el": "a.btn-w.is-nav.w-inline-block",
+      "rect": [
+        1235,
+        17,
+        118,
+        60
+      ],
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "background-color": "rgb(210, 255, 0)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "border-radius": "7.2px",
+        "display": "flex",
+        "padding": "0px 13.3333px"
+      }
+    },
+    {
+      "el": "div.btn-inner",
+      "rect": [
+        1252,
+        37,
+        84,
+        20
+      ],
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "display": "flex",
+        "gap": "8.33333px"
+      }
+    },
+    {
+      "el": "div.btn-icon-w",
+      "rect": [
+        1252,
+        37,
+        19,
+        19
+      ],
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "position": "relative",
+        "display": "flex"
+      }
+    },
+    {
+      "el": "div.btn-icon-svg.is-large.w-embed",
+      "rect": [
+        1253,
+        37,
+        18,
+        19
+      ],
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "display": "flex"
+      }
+    },
+    {
+      "el": "svg",
+      "rect": [
+        1253,
+        37,
+        18,
+        19
+      ],
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "overflow": "hidden",
+        "display": "block"
+      }
+    },
+    {
+      "el": "path",
+      "rect": [
+        1254,
+        38,
+        15,
+        17
+      ],
+      "text": "",
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "display": "inline"
+      }
+    },
+    {
+      "el": "div.btn-inner-text-w.is-nav",
+      "rect": [
+        1281,
+        37,
+        55,
+        20
+      ],
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "overflow": "clip",
+        "display": "block"
+      }
+    },
+    {
+      "el": "div",
+      "rect": [
+        1281,
+        37,
+        1,
+        1
+      ],
+      "text": "Store",
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "clip-path": "inset(50%)",
+        "overflow": "hidden",
+        "position": "absolute",
+        "display": "block"
+      }
+    },
+    {
+      "el": "div.btn-text.is-nav.is-sm",
+      "rect": [
+        1281,
+        37,
+        55,
+        20
+      ],
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "16.6667px",
+        "font-weight": "800",
+        "line-height": "16.6667px",
+        "display": "block"
+      }
+    },
+    {
+      "el": "span.char",
+      "rect": [
+        1281,
+        37,
+        11,
+        20
+      ],
+      "text": "S",
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "16.6667px",
+        "font-weight": "800",
+        "line-height": "16.6667px",
+        "display": "inline-block"
+      }
+    },
+    {
+      "el": "span.char",
+      "rect": [
+        1292,
+        37,
+        10,
+        20
+      ],
+      "text": "t",
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "16.6667px",
+        "font-weight": "800",
+        "line-height": "16.6667px",
+        "display": "inline-block"
+      }
+    },
+    {
+      "el": "span.char",
+      "rect": [
+        1302,
+        37,
+        12,
+        20
+      ],
+      "text": "o",
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "16.6667px",
+        "font-weight": "800",
+        "line-height": "16.6667px",
+        "display": "inline-block"
+      }
+    },
+    {
+      "el": "span.char",
+      "rect": [
+        1315,
+        37,
+        12,
+        20
+      ],
+      "text": "r",
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "16.6667px",
+        "font-weight": "800",
+        "line-height": "16.6667px",
+        "display": "inline-block"
+      }
+    },
+    {
+      "el": "span.char",
+      "rect": [
+        1326,
+        37,
+        10,
+        20
+      ],
+      "text": "e",
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "16.6667px",
+        "font-weight": "800",
+        "line-height": "16.6667px",
+        "display": "inline-block"
+      }
+    },
+    {
+      "el": "button.nav-ham",
+      "rect": [
+        1363,
+        17,
+        60,
+        60
+      ],
+      "style": {
+        "transition": "border-color 0.75s cubic-bezier(0.65, 0.05, 0, 1), background-color 0.75s cubic-bezier(0.65, 0.05, 0, 1)",
+        "color": "rgb(17, 17, 18)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "border-radius": "9.86667px",
+        "display": "flex"
+      }
+    },
+    {
+      "el": "div.nav-rive-w.w-embed",
+      "rect": [
+        1363,
+        17,
+        60,
+        60
+      ],
+      "style": {
+        "color": "rgb(17, 17, 18)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "display": "block"
+      }
+    },
+    {
+      "el": "canvas",
+      "rect": [
+        1363,
+        17,
+        60,
+        60
+      ],
+      "text": "",
+      "style": {
+        "color": "rgb(17, 17, 18)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "overflow": "clip",
+        "display": "inline-block"
+      }
+    },
+    {
+      "el": "div.page-ln4-pos",
+      "rect": [
+        0,
+        0,
+        1440,
+        83
+      ],
+      "style": {
+        "color": "rgb(244, 244, 237)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "position": "absolute",
+        "display": "flex"
+      }
+    },
+    {
+      "el": "a.nav-middle.w-inline-block.w--current",
+      "rect": [
+        702,
+        23,
+        37,
+        37
+      ],
+      "style": {
+        "transition": "color 0.75s cubic-bezier(0.65, 0.05, 0, 1)",
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "display": "flex",
+        "gap": "16.6667px"
+      }
+    },
+    {
+      "el": "div.page-ln4-svg.w-embed",
+      "rect": [
+        702,
+        23,
+        37,
+        37
+      ],
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "display": "block"
+      }
+    },
+    {
+      "el": "canvas",
+      "rect": [
+        702,
+        23,
+        37,
+        37
+      ],
+      "text": "",
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "overflow": "clip",
+        "display": "inline-block"
+      }
+    },
+    {
+      "el": "div",
+      "rect": [
+        720,
+        41,
+        1,
+        1
+      ],
+      "text": "Go to home",
+      "style": {
+        "color": "rgb(40, 44, 32)",
+        "font-family": "\"Mona Sans Variable\", Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "clip-path": "inset(50%)",
+        "overflow": "hidden",
+        "position": "absolute",
+        "display": "block"
+      }
+    }
+  ]
+}

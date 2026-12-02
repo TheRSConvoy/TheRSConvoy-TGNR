@@ -1,0 +1,16 @@
+{
+  "fps": 10,
+  "count": 81,
+  "playbackRate": 1,
+  "preRollMs": 0,
+  "triggerFrame": 0,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 1,
+  "clock": "virtual",
+  "seed": 4,
+  "rafHz": 30,
+  "note": "frame i is exactly the page state at t = i/fps seconds, with t=0 at preRoll before the trigger (virtual clock)"
+}

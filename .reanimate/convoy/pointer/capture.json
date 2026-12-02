@@ -1,0 +1,24 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "out": "C:\\Users\\leojp\\Downloads\\Clonewebsite Codex\\.reanimate\\convoy\\pointer",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 1,
+  "fps": 20,
+  "rate": 1,
+  "trigger": "move",
+  "target": "[data-gl=head]",
+  "duration": 1400,
+  "preRoll": 200,
+  "waitBefore": 8500,
+  "track": [],
+  "clock": "virtual",
+  "seed": 4,
+  "rafHz": 30,
+  "gpu": "hardware",
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00008A56) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "gl": false,
+  "capturedAt": "2026-11-30T23:25:51.236Z"
+}

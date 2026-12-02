@@ -1,0 +1,23 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "out": "C:\\Users\\leojp\\Downloads\\Clonewebsite Codex\\.reanimate\\landonorris\\clone-entry",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 1,
+  "fps": 10,
+  "rate": 1,
+  "trigger": "load",
+  "duration": 8000,
+  "preRoll": 200,
+  "waitBefore": 800,
+  "track": [],
+  "clock": "virtual",
+  "seed": 4,
+  "rafHz": 30,
+  "gpu": "hardware",
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00008A56) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "gl": false,
+  "capturedAt": "2026-11-29T23:52:24.135Z"
+}

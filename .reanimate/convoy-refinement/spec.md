@@ -1,0 +1,5 @@
+Alvo: compare a nova varredura independente com o shader wireframe da referência preservado em ../landonorris/runtime.js. Para a marca, use os quadros de ../landonorris/reference-entry. Para o header, confira a curva CSS da referência.
+Destino: assets/convoy e o compositor Three.js da home.
+Fidelidade mista: preservar as faixas do cursor e do idle existentes; adaptar os contornos do motor e o desenho do TRS. Usar PorscheFIXED como fonte da carroceria.
+Verificação: a animação do loader apaga e redesenha a marca por uma máscara diagonal em 1,1 s. O shader usa a quarta potência da fase, com período de 1 s e mistura dos traços no espaço de exibição. Os traços foram extraídos do mesmo corte do motor utilizado nos swipes. O arquivo PorscheFIXED contém um fundo branco RGB. A textura de exibição conserva a carroceria e a placa e torna a área externa transparente.
+No scroll da home, ambos os logos apresentaram as cores rgb(33,38,32), rgb(100,104,98), rgb(243,243,238) e rgb(248,248,243), em sequência. O teste de interação registrou zero erros JavaScript no Chromium em 1440 × 900 e 390 × 844.

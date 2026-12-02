@@ -1,0 +1,26 @@
+[
+  {
+    "route": "calendar",
+    "pixelMismatchPercent": 0
+  },
+  {
+    "route": "legal-privacy-policy",
+    "pixelMismatchPercent": 0
+  },
+  {
+    "route": "legal-terms-conditions",
+    "pixelMismatchPercent": 0
+  },
+  {
+    "route": "off-track",
+    "pixelMismatchPercent": 0.566
+  },
+  {
+    "route": "on-track",
+    "pixelMismatchPercent": 0.079
+  },
+  {
+    "route": "partnerships",
+    "pixelMismatchPercent": 0
+  }
+]
