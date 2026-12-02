@@ -1,0 +1,102 @@
+/* The shared navigation inherits its color from the active section. */
+.convoy-wordmark, .convoy-monogram {
+  display:block;
+  background:currentColor;
+  transition:color var(--animation-default);
+  mask:var(--art) center / contain no-repeat;
+}
+.nav-brand.convoy-wordmark {
+  --art:url('/assets/convoy/wordmark.png');
+  width:clamp(88px,9vw,152px);
+  aspect-ratio:2.55;
+  height:auto;
+}
+.page-ln4-svg.convoy-monogram {
+  --art:url('/assets/convoy/trs.png');
+  width:clamp(36px,3.8vw,60px);
+  height:auto;
+  aspect-ratio:2.45;
+}
+[data-nav-theme="light"] .convoy-wordmark, [data-nav-theme="light"] .convoy-monogram {color:#f8f8f3}
+[data-nav-theme="dark"] .convoy-wordmark, [data-nav-theme="dark"] .convoy-monogram {color:#212620}
+
+.transition-w.convoy-transition {background:transparent;pointer-events:auto}
+.convoy-screen {
+  position:absolute;inset:0;background:#d2ff00;
+  display:grid;place-items:center;
+}
+.convoy-screen::after {
+  content:"";width:clamp(55px,6vw,105px);aspect-ratio:2.45;
+  background:#212620;mask:url('/assets/convoy/trs.png') center / contain no-repeat;
+  animation:convoy-draw 1100ms cubic-bezier(.65,.05,0,1) infinite;
+}
+/* A diagonal erase and redraw follows the forward rake of the TRS lettering. */
+@keyframes convoy-draw {
+  0%,18%,94%,100% {clip-path:polygon(-30% 0,130% 0,100% 100%,-60% 100%);transform:translateX(0)}
+  48% {clip-path:polygon(130% 0,130% 0,100% 100%,100% 100%);transform:translateX(3%)}
+  49% {clip-path:polygon(-30% 0,-30% 0,-60% 100%,-60% 100%);transform:translateX(-3%)}
+}
+.convoy-transition[data-phase="exit"] .convoy-screen {
+  mask-image:linear-gradient(#000,#000),url('/assets/convoy/trs.png');
+  mask-position:center;mask-repeat:no-repeat;mask-composite:exclude;
+  animation:convoy-open 500ms cubic-bezier(.58,.01,.58,1) both;
+}
+.convoy-transition[data-phase="exit"] .convoy-screen::after,
+.convoy-transition[data-phase="exit"] .transition-btn {visibility:hidden}
+@keyframes convoy-open {
+  0% {mask-size:100% 100%,clamp(55px,6vw,105px) auto}
+  80% {opacity:1}
+  100% {mask-size:100% 100%,650vmax auto;opacity:0}
+}
+.convoy-transition[data-phase="cover"] .convoy-screen {animation:convoy-cover 260ms ease both}
+@keyframes convoy-cover {from{opacity:0}to{opacity:1}}
+.gl-fallback [data-gl="head"] {
+  background:#f8f8f3 url('/assets/convoy/gt3rs-fixed.webp') center / min(95vw,136vh) auto no-repeat;
+}
+@media (prefers-reduced-motion:reduce) {
+  .convoy-transition[data-phase] .convoy-screen {animation-duration:1ms}
+}
+
+.gl-fallback [data-gl="head"]::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url('/assets/convoy/gt3rs-cutaway.webp') center / min(95vw,136vh) auto no-repeat;
+  mask-image:radial-gradient(ellipse at var(--scan-x,50%) var(--scan-y,55%),black 1%,transparent 17%),linear-gradient(166deg,transparent 42%,black 47%,black 53%,transparent 58%);
+  mask-size:100% 100%,100% 220%;mask-repeat:no-repeat;
+  animation:convoy-scan 5.2s ease-in-out infinite alternate;
+}
+@keyframes convoy-scan {
+  from{mask-position:center,center 0%}
+  to{mask-position:center,center 100%}
+}
+@media (prefers-reduced-motion:reduce) {
+  .gl-fallback [data-gl="head"]::after {animation:none}
+}
+@media (max-width:991px) {
+  .nav-inner .nav-brand-link {display:block}
+  .nav-inner .btn-layout.is-nav {width:auto;margin-left:auto}
+  .nav-inner .nav-middle {transform:none !important}
+  .nav-inner .convoy-wordmark {width:clamp(72px,18vw,108px)}
+  .home-hero-tablet-hero-text [data-hero-anim="mob1"] {display:none}
+}
+@media (max-width:480px) {
+  .nav-inner .btn-w.is-nav .btn-inner-text-w {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+.home-hero-tablet-hero-text .convoy-model {width:max-content;white-space:nowrap;position:relative;left:50%;transform:translateX(-50%)}
+
+/* Independent contour scan for browsers using the CSS hero. */
+.gl-fallback [data-gl="head"]::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url('/assets/convoy/engine-lines.webp') center / min(95vw,136vh) auto no-repeat;
+  opacity:.12;
+  mask-image:repeating-linear-gradient(to bottom,transparent 0%,transparent 12%,#000 24%,transparent 25%);
+  mask-size:100% 200%;
+  animation:convoy-blueprint 1s linear infinite;
+}
+@keyframes convoy-blueprint {
+  from {mask-position:0 50%}
+  to {mask-position:0 0%}
+}
+@media (prefers-reduced-motion:reduce) {
+  .convoy-screen::after,.gl-fallback [data-gl="head"]::before {animation:none}
+  .convoy-wordmark,.convoy-monogram {transition-duration:0s}
+}
