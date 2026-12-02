@@ -1,0 +1,5 @@
+{
+  "name": "lando-norris-local",
+  "private": true,
+  "scripts": { "start": "node server.mjs", "dev": "node server.mjs" }
+}
