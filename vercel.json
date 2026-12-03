@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "mkdir -p dist && cp -R index.html assets calendar legal off-track on-track dist/ && cp partnerships/index.html dist/404.html",
+  "outputDirectory": "dist",
+  "routes": [
+    { "src": "/images/site/icons/owner\\.png", "status": 204 },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/404.html", "status": 404 }
+  ]
+}
