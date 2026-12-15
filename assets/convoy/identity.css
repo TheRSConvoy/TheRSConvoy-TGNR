@@ -100,3 +100,60 @@
   .convoy-screen::after,.gl-fallback [data-gl="head"]::before {animation:none}
   .convoy-wordmark,.convoy-monogram {transition-duration:0s}
 }
+
+.gl-fallback [data-gl="head"] {
+  background-image:url('/assets/convoy/gt3rs-fixed.webp'),url('/assets/convoy/contact.png');
+}
+.btn-layout.is-nav {position:relative}
+html:not(.trs-signed-in) a[href^="https://store.landonorris.com"],
+html:not(.trs-signed-in) a[href="https://landonorris.store/"],
+.trs-signed-in .trs-login {display:none!important}
+.trs-login {font:inherit;cursor:pointer}
+/* Keep the Rive surface sized and in sync with the menu while logged out. */
+html:not(.trs-signed-in) .trs-profile {visibility:hidden;pointer-events:none}
+.trs-profile {
+  position:absolute;right:0;top:calc(100% + var(--gap)*.5);
+  width:3.75rem;height:3.75rem;display:grid;place-items:center;
+  padding:0;border:0;background:transparent;color:#282c20;cursor:pointer;
+}
+.trs-profile canvas {position:absolute;inset:0;pointer-events:none}
+.trs-profile svg {position:relative;width:52%;stroke-width:2;pointer-events:none}
+.trs-profile:not(.rive-ready) {border-radius:.74rem;box-shadow:inset 0 0 0 .15rem currentColor}
+[data-nav-theme="light"] .trs-profile:not(.rive-ready) {box-shadow:none;background:#f4f4ed}
+.trs-profile:not(.rive-ready):hover {box-shadow:none;background:#d2ff00}
+@media(max-width:991px){.trs-profile{width:4.7rem;height:4.7rem}}
+.trs-account {
+  position:fixed;inset:0;margin:auto;padding:0;border:none;border-radius:16px;
+  background:#fafaf7;color:#212620;width:min(410px,92vw);max-height:90dvh;
+  font:500 15px/1.35 "Mona Sans Variable",Arial,sans-serif;
+  box-shadow:0 20px 70px #10140833;text-align:left;
+}
+.trs-account[open]{animation:trs-in .22s ease-out}
+.trs-account::backdrop{background:#12150f75;backdrop-filter:blur(6px)}
+.trs-account form {display:grid;gap:16px;padding:32px;margin:0}
+.trs-account [hidden]{display:none!important}
+.trs-account h2 {font:850 36px/1 "Mona Sans Variable",Arial,sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin:8px 0}
+.trs-account header {display:flex;align-items:center;justify-content:space-between}
+.trs-account header img {width:58px}
+.trs-account label {display:grid;gap:6px;font-size:14px;font-weight:650;margin:0}
+.trs-account input {border:1px solid #93958d;border-radius:8px;padding:12px;background:white;font:inherit;font-size:16px;font-weight:400;color:#212620;width:100%;height:46px}
+.trs-account button {font:inherit;cursor:pointer;padding:0;color:inherit;background:transparent}
+.trs-account .close-account {font-size:28px;line-height:1;width:40px;height:40px;margin-right:-10px}
+.trs-account .account-action {background:#d2ff00;border-radius:9px;font-weight:800;text-transform:uppercase;min-height:50px}
+.trs-account .account-action:hover {background:#c0e900}
+.trs-account button:disabled{opacity:.55;cursor:progress}
+.trs-account .secondary {text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.trs-account [role="alert"] {color:#9e2015;font-size:14px}
+.trs-account [role="alert"]:empty{display:none}
+.trs-account :focus-visible {outline:2px solid #212620;outline-offset:3px}
+.trs-account output {overflow-wrap:anywhere}
+@keyframes trs-in {from {opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.trs-account[open]{animation:none}}
+
+.gl-fallback [data-gl="head"].trs-hd {background-image:url('/assets/convoy/contact.png')}
+.gl-fallback .trs-car {
+  position:absolute;inset:0;margin:auto;
+  width:min(95vw,136vh);height:auto;aspect-ratio:3/2;pointer-events:none;
+}
+.gl-fallback .trs-hd::before {z-index:1}
+.gl-fallback .trs-hd::after {z-index:2}

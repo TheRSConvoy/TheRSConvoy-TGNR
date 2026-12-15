@@ -1,3 +1,4 @@
+import { auth } from './auth.mjs';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -15,6 +16,7 @@ const types = {
 };
 
 const server = createServer(async (req, res) => {
+  if (req.url === '/api/session') return auth(req, res);
   if (!['GET', 'HEAD'].includes(req.method)) {
     res.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
@@ -32,7 +34,7 @@ const server = createServer(async (req, res) => {
       res.writeHead(400).end();
       return;
     }
-    const asset = segments[1] === 'assets';
+    const asset = segments[1] === 'assets' || pathname === '/PorscheFIXED.png';
     let file = resolve(root, '.' + pathname, asset ? '' : 'index.html');
     if (!file.startsWith(resolve(root) + sep)) {
       res.writeHead(400).end();
