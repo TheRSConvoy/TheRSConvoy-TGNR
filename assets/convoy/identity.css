@@ -157,3 +157,15 @@ html:not(.trs-signed-in) .trs-profile {visibility:hidden;pointer-events:none}
 }
 .gl-fallback .trs-hd::before {z-index:1}
 .gl-fallback .trs-hd::after {z-index:2}
+
+/* Contain the wider marks inside the existing signature and logo frames. */
+.image[src^="/assets/convoy/alves.svg"],
+.image[src="/assets/convoy/trs-mark.svg"] {object-fit:contain}
+.image.is-ln4-logo[src="/assets/convoy/trs-mark.svg"] {width:3.75rem;max-width:100%}
+
+.page-ln4-pos {transition:opacity 160ms ease-out}
+.trs-interior .page-ln4-pos {opacity:0;visibility:hidden;transition:opacity 160ms ease-out,visibility 0s 160ms}
+.trs-interior .page-ln4-pos .nav-middle {pointer-events:none}
+@media (prefers-reduced-motion:reduce) {
+  .page-ln4-pos,.trs-interior .page-ln4-pos {transition:none}
+}

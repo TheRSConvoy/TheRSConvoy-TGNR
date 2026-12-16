@@ -127,3 +127,19 @@ document.addEventListener('pointermove', event => {
   hero.style.setProperty('--scan-x', (event.clientX - rect.left) + 'px');
   hero.style.setProperty('--scan-y', (event.clientY - rect.top) + 'px');
 }, { passive:true });
+
+// Keep the fixed monogram at the two ends of the page, clear of the section marks.
+(() => {
+  const update = () => {
+    const page = document.documentElement;
+    const remaining = page.scrollHeight - innerHeight - scrollY;
+    page.classList.toggle('trs-interior', scrollY > innerHeight * .15 && remaining > innerHeight * .25);
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    update();
+    new ResizeObserver(update).observe(document.body);
+  });
+  window.addEventListener('pageshow', update);
+  window.addEventListener('resize', update);
+  window.addEventListener('scroll', update, {passive:true});
+})();
