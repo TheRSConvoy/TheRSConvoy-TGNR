@@ -26,7 +26,7 @@
   display:grid;place-items:center;
 }
 .convoy-screen::after {
-  content:"";width:clamp(55px,6vw,105px);aspect-ratio:2.45;
+  content:"";width:var(--trs-loader-width,clamp(55px,6vw,105px));aspect-ratio:2.45;
   background:#212620;mask:url('/assets/convoy/trs.png') center / contain no-repeat;
   animation:convoy-draw 1100ms cubic-bezier(.65,.05,0,1) infinite;
 }
@@ -44,7 +44,7 @@
 .convoy-transition[data-phase="exit"] .convoy-screen::after,
 .convoy-transition[data-phase="exit"] .transition-btn {visibility:hidden}
 @keyframes convoy-open {
-  0% {mask-size:100% 100%,clamp(55px,6vw,105px) auto}
+  0% {mask-size:100% 100%,var(--trs-loader-width,clamp(55px,6vw,105px)) auto}
   80% {opacity:1}
   100% {mask-size:100% 100%,650vmax auto;opacity:0}
 }
@@ -54,7 +54,16 @@
   background:#f8f8f3 url('/assets/convoy/gt3rs-fixed.webp') center / min(95vw,136vh) auto no-repeat;
 }
 @media (prefers-reduced-motion:reduce) {
-  .convoy-transition[data-phase] .convoy-screen {animation-duration:1ms}
+  /* Keep the loading cue, replacing the full-screen zoom with a short fade. */
+  .convoy-transition[data-phase="exit"] .convoy-screen {
+    mask-image:none;
+    animation:convoy-cover 300ms ease-out reverse both;
+  }
+  .convoy-screen::after {animation:convoy-pulse 1.6s ease-in-out infinite alternate}
+}
+@keyframes convoy-pulse {
+  from {opacity:.5}
+  to {opacity:1}
 }
 
 .gl-fallback [data-gl="head"]::after {
@@ -97,7 +106,7 @@
   to {mask-position:0 0%}
 }
 @media (prefers-reduced-motion:reduce) {
-  .convoy-screen::after,.gl-fallback [data-gl="head"]::before {animation:none}
+  .gl-fallback [data-gl="head"]::before {animation-duration:3s}
   .convoy-wordmark,.convoy-monogram {transition-duration:0s}
 }
 
@@ -168,4 +177,29 @@ html:not(.trs-signed-in) .trs-profile {visibility:hidden;pointer-events:none}
 .trs-interior .page-ln4-pos .nav-middle {pointer-events:none}
 @media (prefers-reduced-motion:reduce) {
   .page-ln4-pos,.trs-interior .page-ln4-pos {transition:none}
+}
+
+/* Keep the desktop layout and the viewport-sized scenes on the same scale.
+   Limit the scale by height on ultrawide and short laptop windows. */
+@media (min-width:992px) {
+  /* Allow room for the fixed nav above the 1688:896 footer panel. */
+  html:root {--max-width:max(992px,174vh)}
+  .nav-brand.convoy-wordmark {width:9.72rem}
+  .page-ln4-svg.convoy-monogram {width:4.1rem}
+  .convoy-screen {--trs-loader-width:6.48rem}
+  .footer-bg-helmet-layout .footer-bg-img {bottom:-5.5rem}
+
+  /* Fast scroll jumps can skip the last navigation theme trigger. */
+  .trs-light-footer [data-nav-theme] :is(.convoy-wordmark,.convoy-monogram) {color:#212620}
+
+  .home-marquee .marquee-adv-top-w {top:calc(50% - min(22.5rem,39vh))}
+  .home-marquee .marquee-gl-rive-target {max-width:min(64rem,106vh)}
+
+  /* In the absence of the GL compositor, the light hero must also recede
+     before the white navigation and the signature are revealed. */
+  .gl-fallback .sticky-item.home-hero {background:var(--color--dark-green)}
+  .gl-fallback .gl-canvas[data-gl="head"] {
+    transform:scale(var(--trs-hero-scale,1));
+    opacity:var(--trs-hero-opacity,1);
+  }
 }

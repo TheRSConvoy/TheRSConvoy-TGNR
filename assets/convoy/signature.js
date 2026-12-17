@@ -42,7 +42,8 @@ window.Convoy.signature = (() => {
       ctx.lineCap = ctx.lineJoin = 'round';
       // The pinned hero releases at (0.50 / 0.70) of the original tracker.
       const split = home ? 5/7 : .79;
-      const t = reduced.matches ? 1 : progress;
+      // A scrubbed signature must stay in sync with the car, even with reduced motion.
+      const t = !scrub && reduced.matches ? 1 : progress;
       const times = [.035, .335, .525, split, split+.46*(1-split),split+.73*(1-split),1];
       drawing.forEach(({outline,pen,length,number},i)=>{
         const local = (t-times[i])/(times[i+1]-times[i]);

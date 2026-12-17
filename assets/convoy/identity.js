@@ -81,7 +81,7 @@ window.Convoy = (() => {
     finishTimer = setTimeout(() => {
       layer.style.visibility = 'hidden';
       layer.style.pointerEvents = 'none';
-    }, reducedMotion.matches ? 1 : 500);
+    }, reducedMotion.matches ? 300 : 500);
   }
   // profile.riv is btn-ui with only the two hamburger glyph fills hidden.
   // Keep the original animation inputs independent from the menu's click state.
@@ -117,7 +117,16 @@ window.Convoy = (() => {
     });
     instances.push(player);
   }
-  return {profileRive, profileTheme, textures, cover, reveal, reducedMotion};
+  // The same resolution is used for the main canvas and several offscreen
+  // passes. Bound their pixel count even with OS scaling or browser zoom.
+  function renderRatio(width, height) {
+    const limit = width > 768 && !document.querySelector('[data-gl="head"]') ? 1.25 : 2;
+    const dpr = Math.min(window.devicePixelRatio, limit);
+    if (width < 992) return dpr;
+    const budget = navigator.deviceMemory <= 4 ? 1920 * 1080 : 2560 * 1440;
+    return Math.min(dpr, Math.sqrt(budget / (width * height)));
+  }
+  return {renderRatio, profileRive, profileTheme, textures, cover, reveal, reducedMotion};
 })();
 document.addEventListener('pointermove', event => {
   if (!document.documentElement.classList.contains('gl-fallback')) return;
@@ -132,7 +141,18 @@ document.addEventListener('pointermove', event => {
 (() => {
   const update = () => {
     const page = document.documentElement;
+    if (page.classList.contains('gl-fallback') && innerWidth >= 992) {
+      const hero = document.querySelector('[data-gl="head"]');
+      if (hero) {
+        const progress = Math.min(1, Math.max(0, scrollY / (innerHeight * .5)));
+        const scale = Math.min(.5, innerWidth / innerHeight * .23);
+        hero.style.setProperty('--trs-hero-scale', 1 - (1 - scale) * progress);
+        hero.style.setProperty('--trs-hero-opacity', 1 - .84 * progress);
+      }
+    }
     const remaining = page.scrollHeight - innerHeight - scrollY;
+    page.classList.toggle('trs-light-footer', innerWidth >= 992 && innerHeight >= 570 &&
+      remaining < innerHeight * .15 && !!document.querySelector('.s.is-footer[data-footer-theme="white"]'));
     page.classList.toggle('trs-interior', scrollY > innerHeight * .15 && remaining > innerHeight * .25);
   };
   document.addEventListener('DOMContentLoaded', () => {
