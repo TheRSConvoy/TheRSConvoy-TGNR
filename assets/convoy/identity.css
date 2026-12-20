@@ -53,18 +53,6 @@
 .gl-fallback [data-gl="head"] {
   background:#f8f8f3 url('/assets/convoy/gt3rs-fixed.webp') center / min(95vw,136vh) auto no-repeat;
 }
-@media (prefers-reduced-motion:reduce) {
-  /* Keep the loading cue, replacing the full-screen zoom with a short fade. */
-  .convoy-transition[data-phase="exit"] .convoy-screen {
-    mask-image:none;
-    animation:convoy-cover 300ms ease-out reverse both;
-  }
-  .convoy-screen::after {animation:convoy-pulse 1.6s ease-in-out infinite alternate}
-}
-@keyframes convoy-pulse {
-  from {opacity:.5}
-  to {opacity:1}
-}
 
 .gl-fallback [data-gl="head"]::after {
   content:"";position:absolute;inset:0;pointer-events:none;
@@ -156,6 +144,9 @@ html:not(.trs-signed-in) .trs-profile {visibility:hidden;pointer-events:none}
 .trs-account [role="alert"]:empty{display:none}
 .trs-account :focus-visible {outline:2px solid #212620;outline-offset:3px}
 .trs-account output {overflow-wrap:anywhere}
+.trs-motion-notice p {margin:0;font:inherit;line-height:1.5}
+.trs-motion-notice h2 {font-size:clamp(28px,8vw,36px);text-wrap:balance}
+html:has(.trs-motion-notice[open]) {overflow:hidden}
 @keyframes trs-in {from {opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){.trs-account[open]{animation:none}}
 

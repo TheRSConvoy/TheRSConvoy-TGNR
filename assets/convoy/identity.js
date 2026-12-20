@@ -1,7 +1,7 @@
 /* Hooks for the existing Three.js compositor and page transition lifecycle. */
 window.Convoy = (() => {
   let photos;
-  let finishTimer;
+  let transitionId = 0;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   // Preserve the original registration. Only use the small WebP as a silhouette.
   let fullCar;
@@ -69,19 +69,65 @@ window.Convoy = (() => {
     }
     return photos;
   }
+  // Run once after the entrance animation, including on direct links to inner pages.
+  let checkedMotion = false;
+  function showMotionNotice() {
+    if (checkedMotion) return;
+    checkedMotion = true;
+    if (!reducedMotion.matches || document.querySelector('dialog[open]')) return;
+    const key = 'trs-motion-notice';
+    try {
+      if (sessionStorage.getItem(key) || localStorage.getItem(key)) return;
+    } catch { /* Storage may be disabled. The in-memory guard still applies. */ }
+
+    const notice = document.createElement('dialog');
+    notice.className = 'trs-account trs-motion-notice';
+    notice.setAttribute('aria-labelledby', 'motion-title');
+    notice.setAttribute('aria-describedby', 'motion-description');
+    notice.setAttribute('data-lenis-prevent', '');
+    notice.innerHTML = `
+      <form method="dialog">
+        <header><img src="/assets/convoy/trs.png" alt="TRS">
+          <button type="submit" class="close-account" aria-label="Close">×</button>
+        </header>
+        <h2 id="motion-title">Reduced motion is on</h2>
+        <p id="motion-description">For the full animation experience, we recommend turning off reduced motion in your device’s accessibility settings. You can also keep it on and continue.</p>
+        <button type="submit" class="account-action" autofocus>Continue</button>
+        <button type="submit" class="secondary" value="dismiss">Don’t show again</button>
+      </form>`;
+    const onChange = () => { if (!reducedMotion.matches) notice.close(); };
+    notice.onclick = event => { if (event.target === notice) notice.close(); };
+    notice.onclose = () => {
+      reducedMotion.removeEventListener('change', onChange);
+      notice.remove();
+      try {
+        if (notice.returnValue === 'dismiss') localStorage.setItem(key, '1');
+      } catch { /* The visitor can still continue without persistent storage. */ }
+    };
+    document.body.append(notice);
+    notice.showModal();
+    reducedMotion.addEventListener('change', onChange);
+    try { sessionStorage.setItem(key, '1'); } catch { /* Optional. */ }
+  }
+
   function cover(layer) {
-    clearTimeout(finishTimer);
+    transitionId++;
     layer.dataset.phase = 'cover';
     layer.style.visibility = 'visible';
     layer.style.pointerEvents = 'auto';
   }
-  function reveal(layer) {
-    clearTimeout(finishTimer);
+  async function reveal(layer) {
+    const id = ++transitionId;
     layer.dataset.phase = 'exit';
-    finishTimer = setTimeout(() => {
-      layer.style.visibility = 'hidden';
-      layer.style.pointerEvents = 'none';
-    }, reducedMotion.matches ? 300 : 500);
+    // Slow first paints can outlast a timer. Wait for the logo to actually open.
+    const screen = layer.querySelector('.convoy-screen');
+    const opening = screen?.getAnimations?.().find(a => a.animationName === 'convoy-open');
+    if (opening) await opening.finished.catch(() => {}); // Navigation can cancel the animation.
+    else await new Promise(resolve => setTimeout(resolve, 500));
+    if (id !== transitionId) return;
+    layer.style.visibility = 'hidden';
+    layer.style.pointerEvents = 'none';
+    showMotionNotice();
   }
   // profile.riv is btn-ui with only the two hamburger glyph fills hidden.
   // Keep the original animation inputs independent from the menu's click state.
